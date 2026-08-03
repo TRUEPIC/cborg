@@ -69,8 +69,8 @@ re-confirm against the current source (and prefer the function name). Status leg
 
 ### 8. `writeBytes` underflow-dependent bound — 🟡 verify invariant
 - `Cbore::writeBytes` (~`:388-399`): guard `length <= (maxLength - currentLength)` at `:390`,
-  then `memcpy(&cbor[currentLength], source, length)` at `:392`. Both operands are `uint32_t`;
-  if `currentLength > maxLength` the subtraction wraps to a huge value and the guard passes →
+  then `memcpy(&cbor[currentLength], source, length)` at `:392`. Both operands are `std::size_t`
+  (`Cbore.h:169-170`); if `currentLength > maxLength` the subtraction wraps to a huge value and the guard passes →
   overflow. Verify `currentLength <= maxLength` always holds.
 
 ### 9. `writeFloat` / primitive writers without a bounds check — 🟡 verify
