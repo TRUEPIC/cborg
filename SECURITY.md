@@ -30,7 +30,7 @@ model and how to report issues. For the deeper engineering material see
 
 | Version | Status |
 |---------|--------|
-| 3.0.3 (current, see `module.json`) | Maintained |
+| `module.json` says 3.0.3 (inherited from upstream); the fork's release tags are `v1.0.x`, latest `v1.0.3` | Maintained |
 | Upstream `ARMmbed/cborg` | Original project; this repository is a Truepic fork |
 
 ## Reporting a vulnerability

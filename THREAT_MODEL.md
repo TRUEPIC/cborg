@@ -57,7 +57,8 @@ content.
    `size_t`. Overflow/truncation can defeat a bounds check or under-count elements. 32-bit
    targets are the worst case.
 3. **Resource exhaustion / DoS.** Indefinite-length items set the unit counter to
-   `UINT32_MAX` and scan to a break byte; deep nesting grows a heap `std::list`. There is no
+   `maxOf(units)` (i.e. `UINT32_MAX` for the `uint32_t` counter) and scan to a break byte;
+   deep nesting grows a heap `std::list`. There is no
    caller-set depth/size cap, so pathological inputs are bounded only by `maxLength` and
    internal stall detection.
 4. **Logic / semantic confusion.** Type confusion if a value is extracted without checking

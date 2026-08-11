@@ -10,7 +10,9 @@ reference docs kept alongside it at the repo root.
 encoder/decoder with a fluent API. It originated as an ARM mbed component
 (`ARMmbed/cborg`) and is now maintained by Truepic, where it is used in **C2PA**
 (content provenance) workflows. It has **zero runtime dependencies** and targets
-embedded/microcontroller environments. Current version: `3.0.3` (see `module.json`).
+embedded/microcontroller environments. Current version: `3.0.3` (see `module.json`, a value
+inherited from upstream); the fork's own release tags are `v1.0.x` (latest `v1.0.3`), and
+consumers pin those tags rather than `module.json`'s `3.0.3`.
 
 ## Code map
 
@@ -62,8 +64,9 @@ When asked to do a security review / SAST pass, read these in order:
 **Accuracy discipline (read this).** The decoder has already survived multiple fuzzing
 rounds and has real mitigations. Do **not** report a vulnerability you have not reproduced.
 A tempting-but-wrong example is "unbounded tag recursion → stack overflow": in fact
-`CborgHeader::decode()` does single-level *iterative* tag lookahead, and container
-traversal uses an explicit heap `std::list`, not call-stack recursion. Always confirm with
+`CborgHeader::decode()` does single-level, *non-recursive* tag lookahead (one inline second
+header parse, no loop), and container traversal uses an explicit heap `std::list`, not
+call-stack recursion. Always confirm with
 a minimal CBOR input (ideally a sanitizer/fuzz run) before asserting a finding, and cite a
 function name + line range rather than a bare line number (lines drift). When you confirm
 something real, add it to `SECURITY_HOTSPOTS.md`.
